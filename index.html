@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karim Mobile Shop | AI Plus Premium Chinese Phone Services</title>
+    <style>
+        /* --- CSS VARIABLES FOR THEME SWITCHING --- */
+        :root {
+            /* Light Mode Default Variables */
+            --bg-main: #f5f7fa;
+            --bg-header: rgba(255, 255, 255, 0.95);
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            
+            /* Shared Brand Colors & AI Enhancements */
+            --primary-blue: #0b4f8c;
+            --secondary-orange: #f26522;
+            --success-green: #2ecc71;
+            --info-purple: #8e44ad;
+            --ai-glow: rgba(11, 79, 140, 0.15);
+            
+            /* Signature High-Contrast Alert Specs */
+            --yellow-glow: #ffff00;
+            --black-matte: #000000;
+        }
+
+        [data-theme="dark"] {
+            /* Dark Mode Variables Override */
+            --bg-main: #0d1017;
+            --bg-header: rgba(17, 20, 26, 0.95);
+            --bg-card: #161b26;
+            --text-main: #ffffff;
+            --text-muted: #a0aab2;
+            --border-color: #252d3a;
+            --ai-glow: rgba(242, 101, 34, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* Global Font family override to Bookman Old Style and Italic style */
+            font-family: 'Bookman Old Style', serif;
+            font-style: italic;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation Layout */
+        header {
+            background-color: var(--bg-header);
+            border-bottom: 2px solid var(--primary-blue);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 55px;
+            width: auto;
+            border-radius: 5px;
+        }
+
+        .shop-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-right-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 10px 16px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            color: #ffffff;
+            background-color: var(--primary-blue);
+        }
+
+        /* Action Buttons Styling */
+        .cart-toggle-btn, .theme-toggle-btn {
+            background-color: var(--border-color);
+            color: var(--text-main);
+            border: none;
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+        }
+
+        .cart-count-badge {
+            background-color: var(--secondary-orange);
+            color: white;
+            font-size: 0.75rem;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+            font-style: normal;
+        }
+
+        /* Main Viewport Container Area */
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex-grow: 1;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .tab-content.active-section {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Presentation Styling with AI Glow */
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px var(--ai-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-badge {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-orange));
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(242, 101, 34, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .hero-logo {
+            max-width: 320px;
+            width: 100%;
+            height: auto;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            border: 2px solid var(--secondary-orange);
+        }
+
+        .hero-text {
+            font-size: 1.35rem;
+            max-width: 800px;
+            color: var(--text-main);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .cta-btn {
+            background-color: var(--secondary-orange);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+            box-shadow: 0 4px 15px rgba(242, 101, 34, 0.3);
+        }
+
+        .cta-btn:hover {
+            background-color: #d44d0e;
+        }
+
+        .text-wa-link {
+            color: var(--secondary-orange);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .text-wa-link:hover { text-decoration: underline; }
+
+        /* --- INTERACTIVE AI COMPATIBILITY SCANNER ENGINE --- */
+        .ai-scanner-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            text-align: left;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .ai-scanner-title {
+            font-size: 1.4rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .server-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: var(--success-green);
+            float: right;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--success-green);
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.6; }
+        }
+
+        .scanner-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .scanner-select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-main);
+            font-style: italic;
+            outline: none;
+        }
+
+        .scan-result-box {
+            background: rgba(11, 79, 140, 0.05);
+            border-left: 4px solid var(--primary-blue);
+            padding: 15px;
+            border-radius: 0 6px 6px 0;
+            display: none;
+            margin-top: 15px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* --- SHOP PHONE BRAND SUB-TABS MATRIX --- */
+        .brand-subtabs {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .subtab-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        .subtab-btn:hover, .subtab-btn.active-sub {
+            background-color: var(--secondary-orange);
+            color: #ffffff;
+            border-color: var(--secondary-orange);
+            box-shadow: 0 4px 12px rgba(242, 101, 34, 0.2);
+        }
+
+        .phone-group {
+            display: none;
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        .phone-group.active-group {
+            display: grid;
+        }
+
+        /* Phone Card Matrix Layout Specs */
+        .grid-layout {
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 10px;
+        }
+
+        .phone-card {
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .phone-card:hover { transform: translateY(-5px); }
+        
+        /* Media Frame Layout */
+        .phone-img-container {
+            width: 100%;
+            height: 240px;
+            background-color: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+        }
+        [data-theme="dark"] .phone-img-container {
+            background-color: #11141b;
+        }
+        
+        .phone-graphic {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            padding: 15px;
+        }
+
+        /* Fallback placeholder text style if file fails or breaks */
+        .img-placeholder-fallback {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            height: 100%;
+            color: var(--text-muted);
+        }
+        .img-placeholder-fallback span {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+        .img-placeholder-fallback p {
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .phone-info { padding: 20px; flex-grow: 1; }
+
+        .brand-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .badge-xiaomi { background-color: #ff6700; color: white; }
+        .badge-oneplus { background-color: #eb0028; color: white; }
+        .badge-oppo { background-color: #10b981; color: white; }
+        .badge-realme { background-color: #fbbf24; color: #1e293b; }
+
+        .phone-price {
+            font-size: 1.3rem;
+            color: var(--success-green);
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        /* E-commerce Interactive Action Bar */
+        .card-purchase-action-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .card-action-btn {
+            padding: 12px 6px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .btn-add-cart {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            border-right: 1px solid var(--border-color);
+        }
+        .btn-add-cart:hover {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-buy-now {
+            background-color: var(--secondary-orange);
+            color: white;
+        }
+        .btn-buy-now:hover {
+            background-color: #d44d0e;
+        }
+
+        /* --- DYNAMIC OVERLAY CART SIDEBAR DRAWER --- */
+        .cart-sidebar-drawer {
+            position: fixed;
+            top: 0;
+            right: -360px;
+            width: 360px;
+            height: 100%;
+            background-color: var(--bg-card);
+            border-left: 2px solid var(--primary-blue);
+            box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .cart-sidebar-drawer.drawer-open {
+            right: 0;
+        }
+
+        .cart-drawer-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--bg-main);
+        }
+
+        .close-drawer-btn {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+        .close-drawer-btn:hover { color: var(--secondary-orange); }
+
+        .cart-items-scrollarea {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .cart-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            gap: 10px;
+        }
+
+        .cart-item-details h4 {
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .cart-item-brand {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .cart-qty-selectors {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .qty-mod-btn {
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-main);
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qty-mod-btn:hover { background: var(--primary-blue); color: white; }
+
+        .cart-qty-display {
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .remove-item-cross {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .remove-item-cross:hover { text-decoration: underline; }
+
+        .cart-drawer-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-main);
+        }
+
+        .cart-summary-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .checkout-wa-proc-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: var(--success-green);
+            color: white;
+            padding: 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.2);
+        }
+        .checkout-wa-proc-btn:hover { background-color: #27ae60; }
+
+        .empty-cart-notice {
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 40px;
+            font-size: 0.95rem;
+        }
+
+        /* SOFTWARE SERVICES CARD GRID */
+        .software-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+
+        .software-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--primary-blue);
+            border-radius: 8px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .software-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--ai-glow);
+        }
+
+        .software-card.brand-unbrick { border-top-color: #eb0028; }
+        .software-card.rom-conversion { border-top-color: var(--secondary-orange); }
+        .software-card.carrier-unlock { border-top-color: var(--success-green); }
+        .software-card.security-bypass { border-top-color: var(--info-purple); }
+
+        .service-tag {
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            color: var(--text-muted);
+            display: inline-block;
+        }
+
+        .software-card.brand-unbrick .service-tag { color: #eb0028; }
+        .software-card.rom-conversion .service-tag { color: var(--secondary-orange); }
+        .software-card.carrier-unlock .service-tag { color: var(--success-green); }
+        .software-card.security-bypass .service-tag { color: var(--info-purple); }
+
+        .software-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        .software-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .model-list-box, .instruction-box {
+            margin: 10px 0;
+            padding: 12px;
+            background: rgba(0,0,0,0.02);
+            border-radius: 6px;
+            border: 1px dashed var(--border-color);
+            font-size: 0.85rem;
+        }
+        [data-theme="dark"] .model-list-box, [data-theme="dark"] .instruction-box {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .box-title {
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            color: var(--text-main);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .models-text {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+        [data-theme="dark"] .models-text { color: #4fa3e3; }
+
+        .steps-list {
+            list-style-type: decimal;
+            margin-left: 18px;
+            color: var(--text-muted);
+        }
+        .steps-list li { margin-bottom: 4px; }
+
+        .software-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .rate-info {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--success-green);
+        }
+
+        .action-link {
+            font-size: 0.85rem;
+            color: var(--secondary-orange);
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .action-link:hover { text-decoration: underline; }
+
+        /* REMOTE SERVICE REQUIREMENTS INFO PANEL */
+        .requirements-panel {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--secondary-orange);
+            border-radius: 8px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .requirements-panel h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .requirements-list {
+            list-style-position: inside;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+        }
+
+        .requirements-list li {
+            margin-bottom: 8px;
+        }
+
+        /* --- SIGNATURE HIGH-CONTRAST BLACK AND YELLOW CONTACT MATRIX --- */
+        .contact-box {
+            background-color: var(--bg-card);
+            max-width: 650px;
+            margin: 0 auto 40px auto;
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .yellow-black-wrapper {
+            background-color: var(--black-matte);
+            padding: 30px 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            border: 2px solid var(--secondary-orange);
+        }
+
+        .phone-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 12px auto;
+            font-size: 1.8rem;
+            color: var(--yellow-glow);
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            width: 100%;
+        }
+        .phone-link:hover { 
+            transform: scale(1.03);
+            opacity: 0.9;
+        }
+
+        .phone-link span {
+            font-style: normal;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        /* --- GLOBAL FOOTER SECTION --- */
+        footer {
+            background-color: var(--bg-header);
+            border-top: 2px solid var(--primary-blue);
+            padding: 20px;
+            margin-top: auto;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-info-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-numbers-box {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .footer-wa-anchor {
+            color: var(--yellow-glow);
+            background-color: var(--black-matte);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: 1px solid var(--secondary-orange);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .footer-wa-anchor:hover {
+            transform: translateY(-1px);
+            opacity: 0.9;
+        }
+
+        .footer-wa-anchor span {
+            font-style: normal;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 850px) {
+            .nav-container { flex-direction: column; gap: 15px; }
+            .nav-right-controls { width: 100%; flex-direction: column; gap: 10px; }
+            .nav-tabs { width: 100%; justify-content: center; flex-wrap: wrap; }
+            .theme-toggle-btn, .cart-toggle-btn { width: 100%; justify-content: center; }
+            .footer-container { flex-direction: column; text-align: center; }
+            .footer-numbers-box { justify-content: center; width: 100%; }
+            .footer-wa-anchor { width: 100%; justify-content: center; }
+            .phone-link { font-size: 1.4rem; }
+        }
+        @media (max-width: 480px) {
+            .software-grid { grid-template-columns: 1fr; }
+            .cart-sidebar-drawer { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <header>
+        <div class="nav-container">
+            <div class="logo-area">
+                <img src="logo.png" alt="Karim Mobile Shop Shield Logo" class="logo-img">
+                <span class="shop-name">Karim Mobile</span>
+            </div>
+            <div class="nav-right-controls">
+                <nav>
+                    <ul class="nav-tabs">
+                        <li><button class="tab-btn active" onclick="switchTab('home-tab')">Home</button></li>
+                        <li><button class="tab-btn" onclick="switchTab('shop-tab')">Shop Phones</button></li>
+                        <li><button class="tab-btn" onclick="switchTab('software-tab')">Software Solutions</button></li>
+                        <li><button class="tab-btn" onclick="switchTab('contact-tab')">Contact Us</button></li>
+                    </ul>
+                </nav>
+                <button class="cart-toggle-btn" onclick="toggleCartDrawer(true)">
+                    🛒 Basket <span class="cart-count-badge" id="globalCartBadge">0</span>
+                </button>
+                <button class="theme-toggle-btn" id="themeToggler" onclick="toggleTheme()">
+                    🌓 <span id="themeBtnText">Dark Mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="cart-sidebar-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h3>🛍️ Selected Hardware</h3>
+            <button class="close-drawer-btn" onclick="toggleCartDrawer(false)">✕</button>
+        </div>
+        <div class="cart-items-scrollarea" id="cartItemsContainer">
+            </div>
+        <div class="cart-drawer-footer">
+            <div class="cart-summary-line">
+                <span>Subtotal Estimate:</span>
+                <span id="cartSubtotalValue">$0</span>
+            </div>
+            <a href="#" id="checkoutWhatsAppAnchor" class="checkout-wa-proc-btn" onclick="processCheckoutInvoice(event)">Proceed to Checkout →</a>
+        </div>
+    </div>
+
+    <main>
+
+        <section id="home-tab" class="tab-content active-section">
+            <div class="hero-section">
+                <div class="ai-badge">⚡ Karim Mobile AI+ Infrastructure Enhanced</div>
+                
+                <img src="logo.png" alt="Karim Mobile Shop Official Logo" class="hero-logo">
+                <p class="hero-text">
+                    Here at Karim mobile shop, we provide the best prices for different Chinese phones in addition to software convert services as well as region unlock, software unbrick and more. For more information contact us on WhatsApp at 
+                    <a href="https://wa.me/962770011100" target="_blank" class="text-wa-link">00962770011100</a> or 
+                    <a href="https://wa.me/962777777172" target="_blank" class="text-wa-link">00962777777172</a>
+                </p>
+                <button class="cta-btn" onclick="switchTab('software-tab')">Explore Remote Software Services</button>
+
+                <div class="ai-scanner-container">
+                    <div class="ai-scanner-title">
+                        <span>🤖 Smart Diagnostics Compatibility Engine</span>
+                        <div class="server-status"><span class="status-dot"></span> AI Cloud Live</div>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 15px;">Select your parameters to cross-check port protocols immediately:</p>
+                    <div class="scanner-form-grid">
+                        <select class="scanner-select" id="brandSelect" onchange="runAiScan()">
+                            <option value="">-- Choose Brand --</option>
+                            <option value="oneplus">OnePlus / Oppo</option>
+                            <option value="xiaomi">Xiaomi / Redmi / Poco</option>
+                            <option value="samsung">Samsung</option>
+                        </select>
+                        <select class="scanner-select" id="issueSelect" onchange="runAiScan()">
+                            <option value="">-- Choose Condition --</option>
+                            <option value="brick">Hard Brick / 9008 loop</option>
+                            <option value="convert">Chinese ROM to Global</option>
+                            <option value="unlock">Network Regional Lock</option>
+                        </select>
+                    </div>
+                    <div class="scan-result-box" id="scanResult"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="shop-tab" class="tab-content">
+            <h2 class="section-title">Imported Premium Handsets</h2>
+            <p style="color: var(--text-muted); margin-bottom: 10px;">Select a brand module to explore domestic Chinese inventory specs:</p>
+            
+            <div class="brand-subtabs">
+                <button class="subtab-btn active-sub" onclick="switchPhoneGroup('oneplus-group')">OnePlus Hardware</button>
+                <button class="subtab-btn" onclick="switchPhoneGroup('xiaomi-group')">Xiaomi Ecosystem</button>
+                <button class="subtab-btn" onclick="switchPhoneGroup('oppo-group')">Oppo Lineage</button>
+                <button class="subtab-btn" onclick="switchPhoneGroup('realme-group')">Realme Global</button>
+            </div>
+            
+            <div id="oneplus-group" class="phone-group grid-layout active-group">
+                <div class="phone-card" data-phone-id="op15">
+                    <div class="phone-img-container">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRISqc5VwD78XNFxWe5H4H0Jsju4Wj44FjszA&s" alt="OnePlus 15 PLK110" class="phone-graphic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder-fallback" style="display:none;"><span>🔴</span><p>OnePlus 15 PLK110</p></div>
+                    </div>
+                    <div class="phone-info">
+                        <span class="brand-badge badge-oneplus">OnePlus</span>
+                        <h3 class="item-title">OnePlus 15 PLK110</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 5px 0 15px 0;">Premium High-Performance Next-Gen Release</p>
+                        <div class="phone-price">$849</div>
+                    </div>
+                    <div class="card-purchase-action-row">
+                        <button class="card-action-btn btn-add-cart" onclick="addHardwareToCart('op15', 'OnePlus 15 PLK110', 'OnePlus', 849)">🛒 +Cart</button>
+                        <button class="card-action-btn btn-buy-now" onclick="buyNowHardwareDirect('op15', 'OnePlus 15 PLK110', 'OnePlus', 849)">⚡ Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="phone-card" data-phone-id="op13">
+                    <div class="phone-img-container">
+                        <img src="https://image01.oneplus.net/media/202412/16/75ceee266b930894f5072ba627569c2d.png" alt="OnePlus 13" class="phone-graphic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder-fallback" style="display:none;"><span>🔴</span><p>OnePlus 13</p></div>
+                    </div>
+                    <div class="phone-info">
+                        <span class="brand-badge badge-oneplus">OnePlus</span>
+                        <h3 class="item-title">OnePlus 13</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 5px 0 15px 0;">Elite Performance CN Variant Stock</p>
+                        <div class="phone-price">$729</div>
+                    </div>
+                    <div class="card-purchase-action-row">
+                        <button class="card-action-btn btn-add-cart" onclick="addHardwareToCart('op13', 'OnePlus 13', 'OnePlus', 729)">🛒 +Cart</button>
+                        <button class="card-action-btn btn-buy-now" onclick="buyNowHardwareDirect('op13', 'OnePlus 13', 'OnePlus', 729)">⚡ Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="phone-card" data-phone-id="op12">
+                    <div class="phone-img-container">
+                        <img src="https://action-jo-v2.action.jo/cdn-cgi/image/w=2000,h=2000,f=webp,q=100,fit=contain/https://action-v2-backend.b-cdn.net/368/1713946266_c4e91981e3847bacede1.png" alt="OnePlus 12" class="phone-graphic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder-fallback" style="display:none;"><span>🔴</span><p>OnePlus 12</p></div>
+                    </div>
+                    <div class="phone-info">
+                        <span class="brand-badge badge-oneplus">OnePlus</span>
+                        <h3 class="item-title">OnePlus 12</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 5px 0 15px 0;">CN Region Edition (Carrier Unlocked Layer)</p>
+                        <div class="phone-price">$599</div>
+                    </div>
+                    <div class="card-purchase-action-row">
+                        <button class="card-action-btn btn-add-cart" onclick="addHardwareToCart('op12', 'OnePlus 12', 'OnePlus', 599)">🛒 +Cart</button>
+                        <button class="card-action-btn btn-buy-now" onclick="buyNowHardwareDirect('op12', 'OnePlus 12', 'OnePlus', 599)">⚡ Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="phone-card" data-phone-id="opace6">
+                    <div class="phone-img-container">
+                        <img src="https://www.oneplus.com/content/dam/oneplus/2025/cn/ktm/assets/images-kv-mo-phones-1-4a52cd.png.webp" alt="OnePlus Ace 6" class="phone-graphic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder-fallback" style="display:none;"><span>🔴</span><p>OnePlus Ace 6</p></div>
+                    </div>
+                    <div class="phone-info">
+                        <span class="brand-badge badge-oneplus">OnePlus</span>
+                        <h3 class="item-title">OnePlus Ace 6</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 5px 0 15px 0;">High-Performance Speed Edition Build</p>
+                        <div class="phone-price">$449</div>
+                    </div>
+                    <div class="card-purchase-action-row">
+                        <button class="card-action-btn btn-add-cart" onclick="addHardwareToCart('opace6', 'OnePlus Ace 6', 'OnePlus', 449)">🛒 +Cart</button>
+                        <button class="card-action-btn btn-buy-now" onclick="buyNowHardwareDirect('opace6', 'OnePlus Ace 6', 'OnePlus', 449)">⚡ Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="phone-card" data-phone-id="oppad3">
+                    <div class="phone-img-container">
+                        <img src="https://www.oneplus.com/content/dam/oneplus/2025/specs/pad3/images/Pad3_Erhai_Blue_1080x1080.png" alt="OnePlus Pad 3" class="phone-graphic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder-fallback" style="display:none;"><span>🔴</span><p>OnePlus Pad 3</p></div>
+                    </div>
+                    <div class="phone-info">
+                        <span class="brand-badge badge-oneplus">OnePlus</span>
+                        <h3 class="item-title">OnePlus Pad 3</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 5px 0 15px 0;">Ultimate Productivity Flagship Media Tablet</p>
+                        <div class="phone-price">$499</div>
+                    </div>
+                    <div class="card-purchase-action-row">
+                        <button class="card-action-btn btn-add-cart" onclick="addHardwareToCart('oppad3', 'OnePlus Pad 3', 'OnePlus', 499)">🛒 +Cart</button>
+                        <button class="card-action-btn btn-buy-now" onclick="buyNowHardwareDirect('oppad3', 'OnePlus Pad 3', 'OnePlus', 499)">⚡ Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="xiaomi-group" class="phone-group grid-layout">
+                <div class="phone-card" data-phone-id="x17u">
+                    <div class="phone-img-container">
+                        <img src="https://i02.appmifile.com/453_operator_sg/07/02/2026/4a46977e59ecd24fd3dc96de5a681a8a.png" alt="Xiaomi 17 Ultra" class="phone-graphic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder-fallback" style="display:none;"><span>🟠</span><p>Xiaomi 17 Ultra</p></div>
+                    </div>
+                    <div class="phone-info">
+                        <span class="brand-badge badge-xiaomi">Xiaomi</span>
+                        <h3 class="item-title">Xiaomi 17 Ultra</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 5px 0 15px 0;">Ultimate Leica Optical Photography Setup</p>
+                        <div class="phone-price">$1099</div>
+                    </div>
+                    <div class="card-purchase-action-row">
+                        <button class="card-action-btn btn-add-cart" onclick="addHardwareToCart('x17u', 'Xiaomi 17 Ultra', 'Xiaomi', 1099)">🛒 +Cart</button>
+                        <button class="card-action-btn btn-buy-now" onclick="buyNowHardwareDirect('x17u', 'Xiaomi 17 Ultra', 'Xiaomi', 1099)">⚡ Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="phone-card" data-phone-id="x17pm">
+                    <div class="phone-img-container">
+                        <img src="https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/xiaomi-17-pro-pro-max-no-global-bottom.jpg" alt="Xiaomi 17 Pro Max" class="phone-graphic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder-fallback" style="display:none;"><span>🟠</span><p>Xiaomi 17 Pro Max</p></div>
+                    </div>
+                    <div class="phone-info">
+                        <span class="brand-badge badge-xiaomi">Xiaomi</span>
+                        <h3 class="item-title">Xiaomi 17 Pro Max</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 5px 0 15px 0;">Absolute Flagship Tier Multi-Tasking Variant</p>
+                        <div class="phone-price">$949</div>
+                    </div>
+                    <div class="card-purchase-action-row">
+                        <button class="card-action-btn btn-add-cart" onclick="addHardwareToCart('x17pm', 'Xiaomi 17 Pro Max', 'Xiaomi', 949)">🛒 +Cart</button>
+                        <button class="card-action-btn btn-buy-now" onclick="buyNowHardwareDirect('x17pm', 'Xiaomi 17 Pro Max', 'Xiaomi', 949)">⚡ Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="phone-card" data-phone-id="x17p">
+                    <div class="phone-img-container">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdCe0c8iX4iLFv_kvU0R-l5-FtDeibjHP2Pg&s" alt="Xiaomi 17 Pro" class="phone-graphic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder-fallback" style="display:none;"><span>🟠</span><p>Xiaomi 17 Pro</p></div>
+                    </div>
+                    <div class="phone-info">
+                        <span class="brand-badge badge-xiaomi">Xiaomi</span>
+                        <h3 class="item-title">Xiaomi 17 Pro</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 5px 0 15px 0;">HyperOS Power Architecture Framework Build</p>
+                        <div class="phone-price">$799</div>
+                    </div>
+                    <div class="card-purchase-action-row">
+                        <button class="card-action-btn btn-add-cart" onclick="addHardwareToCart('x17p', 'Xiaomi 17 Pro', 'Xiaomi', 799)">🛒 +Cart</button>
+                        <button class="card-action-btn btn-buy-now" onclick="buyNowHardwareDirect('x17p', 'Xiaomi 17 Pro', 'Xiaomi', 799)">⚡ Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="phone-card" data-phone-id="x17base">
+                    <div class="phone-img-container">
+                        <img src="https://firstlookreviews.com/wp-content/uploads/2025/12/Xiaomi-17-Colors-All-4-Options-Size-Storage-Details.jpg" alt="Xiaomi 17 Base" class="phone-graphic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder-fallback" style="display:none;"><span>🟠</span><p>Xiaomi 17</p></div>
+                    </div>
+                    <div class="phone-info">
+                        <span class="brand-badge badge-xiaomi">Xiaomi</span>
+                        <h3 class="item-title">Xiaomi 17</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 5px 0 15px 0;">Premium Compact Modern Design Build</p>
+                        <div class="phone-price">$649</div>
+                    </div>
+                    <div class="card-purchase-action-row">
+                        <button class="card-action-btn btn-add-cart" onclick="addHardwareToCart('x17base', 'Xiaomi 17', 'Xiaomi', 649)">🛒 +Cart</button>
+                        <button class="card-action-btn btn-buy-now" onclick="buyNowHardwareDirect('x17base', 'Xiaomi 17', 'Xiaomi', 649)">⚡ Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="phone-card" data-phone-id="x17tp">
+                    <div class="phone-img-container">
+                        <img src="https://i02.appmifile.com/806_operator_sg/15/05/2026/a722cc3abbae0cf9b9468ccc65b3aedf.png" alt="Xiaomi 17T Pro" class="phone-graphic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder-fallback" style="display:none;"><span>🟠</span><p>Xiaomi 17T Pro</p></div>
+                    </div>
+                    <div class="phone-info">
+                        <span class="brand-badge badge-xiaomi">Xiaomi</span>
+                        <h3 class="item-title">Xiaomi 17T Pro</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 5px 0 15px 0;">Advanced High-Performance Flagship Killer</p>
+                        <div class="phone-price">$599</div>
+                    </div>
+                    <div class="card-purchase-action-row">
+                        <button class="card-action-btn btn-add-cart" onclick="addHardwareToCart('x17tp', 'Xiaomi 17T Pro', 'Xiaomi', 599)">🛒 +Cart</button>
+                        <button class="card-action-btn btn-buy-now" onclick="buyNowHardwareDirect('x17tp', 'Xiaomi 17T Pro', 'Xiaomi', 599)">⚡ Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="phone-card" data-phone-id="x17t">
+                    <div class="phone-img-container">
+                        <img src="https://i02.appmifile.com/678_operator_sg/15/05/2026/76eac729339d5048e8bfa006f3523f92.png" alt="Xiaomi 17T" class="phone-graphic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder-fallback" style="display:none;"><span>🟠</span><p>Xiaomi 17T</p></div>
+                    </div>
+                    <div class="phone-info">
+                        <span class="brand-badge badge-xiaomi">Xiaomi</span>
+                        <h3 class="item-title">Xiaomi 17T</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 5px 0 15px 0;">Balanced High-Specification Imported Device</p>
+                        <div class="phone-price">$499</div>
+                    </div>
+                    <div class="card-purchase-action-row">
+                        <button class="card-action-btn btn-add-cart" onclick="addHardwareToCart('x17t', 'Xiaomi 17T', 'Xiaomi', 499)">🛒 +Cart</button>
+                        <button class="card-action-btn btn-buy-now" onclick="buyNowHardwareDirect('x17t', 'Xiaomi 17T', 'Xiaomi', 499)">⚡ Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="oppo-group" class="phone-group grid-layout">
+                <div class="phone-card" data-phone-id="opx9u">
+                    <div class="phone-img-container">
+                        <img src="https://www.giztop.com/media/catalog/product/cache/97cc1143d2e20f2b0c8ea91aaa12053c/o/p/oppo_find_x9_ultra.jpg" alt="Oppo Find X9 Ultra" class="phone-graphic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder-fallback" style="display:none;"><span>🟢</span><p>Oppo Find X9 Ultra</p></div>
+                    </div>
+                    <div class="phone-info">
+                        <span class="brand-badge badge-oppo">Oppo</span>
+                        <h3 class="item-title">Oppo Find X9 Ultra</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 5px 0 15px 0;">Satellite Connectivity Quad-Camera Framework</p>
+                        <div class="phone-price">$999</div>
+                    </div>
+                    <div class="card-purchase-action-row">
+                        <button class="card-action-btn btn-add-cart" onclick="addHardwareToCart('opx9u', 'Oppo Find X9 Ultra', 'Oppo', 999)">🛒 +Cart</button>
+                        <button class="card-action-btn btn-buy-now" onclick="buyNowHardwareDirect('opx9u', 'Oppo Find X9 Ultra', 'Oppo', 999)">⚡ Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="phone-card" data-phone-id="opx9p">
+                    <div class="phone-img-container">
+                        <img src="https://image-cdn.ubuy.com/oppo-find-x9-pro-5g-smarphone-6-78/400_400_100/696aa9b9641404c88706dc9c.jpg" alt="Oppo Find X9 Pro" class="phone-graphic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder-fallback" style="display:none;"><span>🟢</span><p>Oppo Find X9 Pro</p></div>
+                    </div>
+                    <div class="phone-info">
+                        <span class="brand-badge badge-oppo">Oppo</span>
+                        <h3 class="item-title">Oppo Find X9 Pro</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 5px 0 15px 0;">Premium Hasselblad Ceramic Flagship Unit</p>
+                        <div class="phone-price">$849</div>
+                    </div>
+                    <div class="card-purchase-action-row">
+                        <button class="card-action-btn btn-add-cart" onclick="addHardwareToCart('opx9p', 'Oppo Find X9 Pro', 'Oppo', 849)">🛒 +Cart</button>
+                        <button class="card-action-btn btn-buy-now" onclick="buyNowHardwareDirect('opx9p', 'Oppo Find X9 Pro', 'Oppo', 849)">⚡ Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="realme-group" class="phone-group grid-layout">
+                <div class="phone-card" data-phone-id="rmgt5p">
+                    <div class="phone-img-container">
+                        <img src="https://i.ytimg.com/vi/dkCkIEBftNE/maxresdefault.jpg" alt="Realme GT5 Pro" class="phone-graphic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder-fallback" style="display:none;"><span>🟡</span><p>Realme GT5 Pro</p></div>
+                    </div>
+                    <div class="phone-info">
+                        <span class="brand-badge badge-realme">Realme</span>
+                        <h3 class="item-title">Realme GT5 Pro</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 5px 0 15px 0;">Snapdragon Maximum Engine Performance King</p>
+                        <div class="phone-price">$549</div>
+                    </div>
+                    <div class="card-purchase-action-row">
+                        <button class="card-action-btn btn-add-cart" onclick="addHardwareToCart('rmgt5p', 'Realme GT5 Pro', 'Realme', 549)">🛒 +Cart</button>
+                        <button class="card-action-btn btn-buy-now" onclick="buyNowHardwareDirect('rmgt5p', 'Realme GT5 Pro', 'Realme', 549)">⚡ Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="phone-card" data-phone-id="rmgt6nse">
+                    <div class="phone-img-container">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVdQ-BI80t-wbdlJ3cmLDDn6Yvqxt12pL95g&s" alt="Realme GT 6 Neo SE" class="phone-graphic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder-fallback" style="display:none;"><span>🟡</span><p>Realme GT 6 Neo SE</p></div>
+                    </div>
+                    <div class="phone-info">
+                        <span class="brand-badge badge-realme">Realme</span>
+                        <h3 class="item-title">Realme GT 6 Neo SE</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 5px 0 15px 0;">Ultra-Bright Curved Panel Core Release</p>
+                        <div class="phone-price">$369</div>
+                    </div>
+                    <div class="card-purchase-action-row">
+                        <button class="card-action-btn btn-add-cart" onclick="addHardwareToCart('rmgt6nse', 'Realme GT 6 Neo SE', 'Realme', 369)">🛒 +Cart</button>
+                        <button class="card-action-btn btn-buy-now" onclick="buyNowHardwareDirect('rmgt6nse', 'Realme GT 6 Neo SE', 'Realme', 369)">⚡ Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="phone-card" data-phone-id="rm16p">
+                    <div class="phone-img-container">
+                        <img src="https://m.media-amazon.com/images/I/61Ba1I478vL._AC_UF1000,1000_QL80_.jpg" alt="Realme 16 Pro" class="phone-graphic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder-fallback" style="display:none;"><span>🟡</span><p>Realme 16 Pro</p></div>
+                    </div>
+                    <div class="phone-info">
+                        <span class="brand-badge badge-realme">Realme</span>
+                        <h3 class="item-title">Realme 16 Pro</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 5px 0 15px 0;">Premium Aesthetic Structural Variant Layout</p>
+                        <div class="phone-price">$399</div>
+                    </div>
+                    <div class="card-purchase-action-row">
+                        <button class="card-action-btn btn-add-cart" onclick="addHardwareToCart('rm16p', 'Realme 16 Pro', 'Realme', 399)">🛒 +Cart</button>
+                        <button class="card-action-btn btn-buy-now" onclick="buyNowHardwareDirect('rm16p', 'Realme 16 Pro', 'Realme', 399)">⚡ Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="phone-card" data-phone-id="rm15p">
+                    <div class="phone-img-container">
+                        <img src="https://rukminim2.flixcart.com/image/480/640/xif0q/mobile/d/n/3/-original-imahezrzhdddaudb.jpeg?q=90" alt="Realme 15 Pro" class="phone-graphic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder-fallback" style="display:none;"><span>🟡</span><p>Realme 15 Pro</p></div>
+                    </div>
+                    <div class="phone-info">
+                        <span class="brand-badge badge-realme">Realme</span>
+                        <h3 class="item-title">Realme 15 Pro</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 5px 0 15px 0;">High-Resolution Precision Portrait Engine Edition</p>
+                        <div class="phone-price">$319</div>
+                    </div>
+                    <div class="card-purchase-action-row">
+                        <button class="card-action-btn btn-add-cart" onclick="addHardwareToCart('rm15p', 'Realme 15 Pro', 'Realme', 319)">🛒 +Cart</button>
+                        <button class="card-action-btn btn-buy-now" onclick="buyNowHardwareDirect('rm15p', 'Realme 15 Pro', 'Realme', 319)">⚡ Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="software-tab" class="tab-content">
+            <h2 class="section-title">Karim Mobile Full Service Remote Port</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Authorized server flasher profiles, remote system unbricking, network conversions, and token authentication modules.</p>
+            
+            <div class="software-grid">
+                <div class="software-card brand-unbrick">
+                    <div>
+                        <span class="service-tag">OnePlus / Oppo Remote Flashing</span>
+                        <h3>OnePlus &amp; Oppo Authorized EDL Unbrick</h3>
+                        <p>Hard unbrick solutions for bootlooping, dead devices, or devices stuck on Qualcomm 9008 mode using real-time secure server accounts.</p>
+                        <div class="model-list-box">
+                            <span class="box-title">Supported Models:</span>
+                            <span class="models-text">OnePlus 13, 12, 12R, 11, 11R, 10 Pro, 10T, 9 Pro, 9, 9R, Nord Series; Oppo Find X7, X6, X5 Pro, Reno 12, 11, 10 Pro.</span>
+                        </div>
+                        <div class="instruction-box">
+                            <span class="box-title">How To Connect:</span>
+                            <ol class="steps-list">
+                                <li>Power down the target phone fully.</li>
+                                <li>Hold down both the Volume Up and Volume Down buttons simultaneously.</li>
+                                <li>Plug the phone into the PC while continuing to hold the buttons until "Qualcomm HS-USB QDLoader 9008" lists inside your Device Manager.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="software-footer">
+                        <span class="rate-info">$65</span>
+                        <span class="action-link" onclick="switchTab('contact-tab')">Connect Remote →</span>
+                    </div>
+                </div>
+
+                <div class="software-card brand-unbrick">
+                    <div>
+                        <span class="service-tag">Xiaomi / Poco Token Services</span>
+                        <h3>Xiaomi HyperOS &amp; MIUI Auth Unbrick</h3>
+                        <p>Official EDL server token bypasses to revive bricked Xiaomi or Poco modules without tripping secure boot blocks.</p>
+                        <div class="model-list-box">
+                            <span class="box-title">Supported Models:</span>
+                            <span class="models-text">Xiaomi 14 Ultra, 14, 13 Ultra, 13T Pro, 12 Pro; Redmi Note 13, 12 Pro, K70, K60; Poco F6 Pro, F5, X6 Pro, M6.</span>
+                        </div>
+                        <div class="instruction-box">
+                            <span class="box-title">How To Connect:</span>
+                            <ol class="steps-list">
+                                <li>If the bootloader is unlocked, hold Vol Down + Power to boot into Fastboot mode.</li>
+                                <li>For locked bootloaders facing a hard brick, apply the hardware Test-Point method on the mother board to force EDL 9008 mode connection.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="software-footer">
+                        <span class="rate-info">$85</span>
+                        <span class="action-link" onclick="switchTab('contact-tab')">Connect Remote →</span>
+                    </div>
+                </div>
+
+                <div class="software-card rom-conversion">
+                    <div>
+                        <span class="service-tag">OS Cross-Flashing</span>
+                        <h3>China ROM to Global ROM Conversion</h3>
+                        <p>Complete remote transformation of domestic Chinese firmware structures directly into stable Global software layers with functional Google ecosystems.</p>
+                        <div class="model-list-box">
+                            <span class="box-title">Supported Models:</span>
+                            <span class="models-text">OnePlus 12 (CN), OnePlus 11 (CN), Xiaomi 14 Pro, Vivo X100 Pro (OriginOS to Global), Oppo Find X7 Ultra.</span>
+                        </div>
+                        <div class="instruction-box">
+                            <span class="box-title">How To Connect:</span>
+                            <ol class="steps-list">
+                                <li>Enable Developer Options, activate OEM Unlocking, and safely unlock the device bootloader.</li>
+                                <li>Boot the phone directly into Fastboot/Bootloader mode (Vol Down + Power).</li>
+                                <li>Leave the device attached via an official USB line for remote script flash deployment.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="software-footer">
+                        <span class="rate-info">$45</span>
+                        <span class="action-link" onclick="switchTab('contact-tab')">Connect Remote →</span>
+                    </div>
+                </div>
+
+                <div class="software-card rom-conversion">
+                    <div>
+                        <span class="service-tag">OS Cross-Flashing</span>
+                        <h3>Global to Chinese Firmware Rollback</h3>
+                        <p>Reverting operating layers back to local factory Chinese stock ROM builds to clear official device warranty guidelines.</p>
+                        <div class="model-list-box">
+                            <span class="box-title">Supported Models:</span>
+                            <span class="models-text">All major imported variants from OnePlus, Xiaomi, Realme, and Oppo.</span>
+                        </div>
+                        <div class="instruction-box">
+                            <span class="box-title">How To Connect:</span>
+                            <ol class="steps-list">
+                                <li>Boot your target handset into Fastboot interface.</li>
+                                <li>Ensure our remote operator has mapped your local COM ports over your remote client desktop software.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="software-footer">
+                        <span class="rate-info">$40</span>
+                        <span class="action-link" onclick="switchTab('contact-tab')">Connect Remote →</span>
+                    </div>
+                </div>
+
+                <div class="software-card carrier-unlock">
+                    <div>
+                        <span class="service-tag">Carrier &amp; Region Controls</span>
+                        <h3>OnePlus / Oppo / Realme Regional Network Unlock</h3>
+                        <p>Clears the "Network Locked" banner prompt permanently on Chinese market imports when used outside of Asia.</p>
+                        <div class="model-list-box">
+                            <span class="box-title">Supported Models:</span>
+                            <span class="models-text">OnePlus 12, OnePlus 11, Realme GT5, GT3, Oppo Find X6/X7 Series.</span>
+                        </div>
+                        <div class="instruction-box">
+                            <span class="box-title">How To Connect:</span>
+                            <ol class="steps-list">
+                                <li>Power on the phone normally with a local SIM card inserted.</li>
+                                <li>Navigate to Settings > About Device and tap Version 7 times to activate USB Debugging mode.</li>
+                                <li>Connect the device to the PC and select "Allow USB Debugging" when prompted on the screen.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="software-footer">
+                        <span class="rate-info">$50</span>
+                        <span class="action-link" onclick="switchTab('contact-tab')">Connect Remote →</span>
+                    </div>
+                </div>
+
+                <div class="software-card carrier-unlock">
+                    <div>
+                        <span class="service-tag">Carrier &amp; Region Controls</span>
+                        <h3>US Carrier SIM Unlock Integration</h3>
+                        <p>Patches remote configuration parameters to remove restrictive SIM locks enforced by US service operators.</p>
+                        <div class="model-list-box">
+                            <span class="box-title">Supported Models:</span>
+                            <span class="models-text">Samsung Galaxy S24, S23, S22 Ultra, Note 20 (ATT/T-Mobile/Verizon locks); Motorola Edge, Razr Series.</span>
+                        </div>
+                        <div class="instruction-box">
+                            <span class="box-title">How To Connect:</span>
+                            <ol class="steps-list">
+                                <li>Turn on the phone normally and connect it to a stable Wi-Fi network.</li>
+                                <li>Enable USB Debugging via the hidden Developer Options menu.</li>
+                                <li>Plug into the PC and select the "MTP" or "File Transfer" configuration mode.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="software-footer">
+                        <span class="rate-info">$35</span>
+                        <span class="action-link" onclick="switchTab('contact-tab')">Connect Remote →</span>
+                    </div>
+                </div>
+
+                <div class="software-card security-bypass">
+                    <div>
+                        <span class="service-tag">Security Bypass Matrix</span>
+                        <h3>Google FRP Account Lock Removal</h3>
+                        <p>Instantly resets stuck Factory Reset Protection wizard blocks following credential layout losses.</p>
+                        <div class="model-list-box">
+                            <span class="box-title">Supported Models:</span>
+                            <span class="models-text">Samsung Galaxy Tab/S/A/M Series, Motorola Moto G/Edge Series, Vivo V30, Y20, Realme devices.</span>
+                        </div>
+                        <div class="instruction-box">
+                            <span class="box-title">How To Connect:</span>
+                            <ol class="steps-list">
+                                <li>Power on the locked device and leave it sitting on the initial setup Welcome screen.</li>
+                                <li>If using a Samsung device, tap "Emergency Call" and type <code>*#0*#</code> to launch the hardware test interface.</li>
+                                <li>Plug into the USB port and wait for our technician to push the exploit command.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="software-footer">
+                        <span class="rate-info">$25</span>
+                        <span class="action-link" onclick="switchTab('contact-tab')">Connect Remote →</span>
+                    </div>
+                </div>
+
+                <div class="software-card security-bypass">
+                    <div>
+                        <span class="service-tag">Security Bypass Matrix</span>
+                        <h3>Mi Account &amp; Oppo ID Cloud Cleanup</h3>
+                        <p>Permanently overwrites missing cloud profile structures from system blocks to grant full fresh user access.</p>
+                        <div class="model-list-box">
+                            <span class="box-title">Supported Models:</span>
+                            <span class="models-text">Xiaomi Redmi Note 13/12/11, Poco X6/X5/F5, Oppo A Series, Oppo Reno Series.</span>
+                        </div>
+                        <div class="instruction-box">
+                            <span class="box-title">How To Connect:</span>
+                            <ol class="steps-list">
+                                <li>Boot the device straight into the locked activation lock layout screen.</li>
+                                <li>Plug the device into your desktop PC and keep the network completely disconnected until instructed otherwise.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="software-footer">
+                        <span class="rate-info">$35</span>
+                        <span class="action-link" onclick="switchTab('contact-tab')">Connect Remote →</span>
+                    </div>
+                </div>
+
+                <div class="software-card">
+                    <div>
+                        <span class="service-tag">Hardware Serialization Fixes</span>
+                        <h3>IMEI Repair &amp; Lost Baseband Recovery</h3>
+                        <p>Rebuilds missing serial data spaces or cleared NVRAM files caused by corrupted firmware modifications.</p>
+                        <div class="model-list-box">
+                            <span class="box-title">Supported Models:</span>
+                            <span class="models-text">Qualcomm and MediaTek chipset variations across Xiaomi, Redmi, Poco, Vivo, and Motorola.</span>
+                        </div>
+                        <div class="instruction-box">
+                            <span class="box-title">How To Connect:</span>
+                            <ol class="steps-list">
+                                <li>Activate USB Debugging on the device if it's currently running.</li>
+                                <li>If the baseband is entirely broken, boot the device into Meta Mode or Fastboot mode for raw file reconstruction.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="software-footer">
+                        <span class="rate-info">$45</span>
+                        <span class="action-link" onclick="switchTab('contact-tab')">Inquire Rate →</span>
+                    </div>
+                </div>
+
+                <div class="software-card">
+                    <div>
+                        <span class="service-tag">Developer &amp; Modding Extensions</span>
+                        <h3>Bootloader Customization &amp; Root Tweaks</h3>
+                        <p>Unlocks low-level system variables for deploying root level scripts or custom kernel installations safely.</p>
+                        <div class="model-list-box">
+                            <span class="box-title">Supported Models:</span>
+                            <span class="models-text">OnePlus 12, 11, 10 Pro, Xiaomi Pro lineages, Google Pixel series.</span>
+                        </div>
+                        <div class="instruction-box">
+                            <span class="box-title">How To Connect:</span>
+                            <ol class="steps-list">
+                                <li>Enable OEM Unlocking inside the device settings.</li>
+                                <li>Boot directly into the Bootloader screen using the physical Volume Down + Power buttons.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="software-footer">
+                        <span class="rate-info">$30</span>
+                        <span class="action-link" onclick="switchTab('contact-tab')">Inquire Rate →</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="requirements-panel">
+                <h3>📋 Remote Session Prerequisites &amp; Information</h3>
+                <p style="margin-bottom: 12px; color: var(--text-main);">To complete any remote software conversion or unbricking service successfully via our Karim Mobile matrix framework, please verify you have the following ready:</p>
+                <ul class="requirements-list">
+                    <li><strong>Computer System:</strong> A physical computer running a clean installation of Windows 10 or 11.</li>
+                    <li><strong>Network Stability:</strong> A solid internet connection (a minimum of 20 Mbps down is advised for high-payload server flashing files).</li>
+                    <li><strong>Peripheral Connection:</strong> An original, high-quality OEM USB data synchronization cable.</li>
+                    <li><strong>Remote Access Platform:</strong> UltraViewer, TeamViewer, or AnyDesk preinstalled to connect with our system technicians.</li>
+                    <li><strong>Device Status Setup:</strong> Phone charged to at least 50% or left attached to a consistent desktop supply line.</li>
+                </ul>
+                <p style="font-size: 0.9rem; color: var(--text-muted);"><em>Disclaimer Notice: All services are executed over secured token portals. For explicit quote estimations or scheduling setup queries, tap any service link to ping us on our hotline immediately.</em></p>
+            </div>
+        </section>
+
+        <section id="contact-tab" class="tab-content">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-box">
+                <p>Have questions about device availability, compatibility checks, or explicit service pricing quotes?</p>
+                <p style="margin-top: 15px; color: var(--text-muted);">Click a number inside our high-contrast support panel to chat with us immediately on WhatsApp:</p>
+                
+                <div class="yellow-black-wrapper">
+                    <a href="https://wa.me/962770011100" target="_blank" class="phone-link">
+                        <span>🟢</span> 00962770011100
+                    </a>
+                    <a href="https://wa.me/962777777172" target="_blank" class="phone-link">
+                        <span>🟢</span> 00962777777172
+                    </a>
+                </div>
+                
+                <p style="margin-top: 25px; font-size: 0.85rem; color: var(--text-muted);">Karim Mobile Shop — Authorized Chinese Import Software Experts</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info-text">
+                © 2026 Karim Mobile Shop. All rights reserved.
+            </div>
+            <div class="footer-numbers-box">
+                <a href="https://wa.me/962770011100" target="_blank" class="footer-wa-anchor">
+                    <span>💬</span> WA: 00962770011100
+                </a>
+                <a href="https://wa.me/962777777172" target="_blank" class="footer-wa-anchor">
+                    <span>💬</span> WA: 00962777777172
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // CORE CLIENT-SIDE CART MEMORY ENGINE
+        let shoppingCartState = [];
+
+        function toggleCartDrawer(openState) {
+            const drawer = document.getElementById('cartDrawer');
+            if (openState) {
+                drawer.classList.add('drawer-open');
+                renderCartUI();
+            } else {
+                drawer.classList.remove('drawer-open');
+            }
+        }
+
+        function addHardwareToCart(id, name, brand, price) {
+            const existingItem = shoppingCartState.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                shoppingCartState.push({ id: id, name: name, brand: brand, price: price, qty: 1 });
+            }
+            updateGlobalCartBadge();
+            renderCartUI();
+        }
+
+        function buyNowHardwareDirect(id, name, brand, price) {
+            addHardwareToCart(id, name, brand, price);
+            toggleCartDrawer(true);
+        }
+
+        function modifyCartItemQty(id, modifier) {
+            const targetItem = shoppingCartState.find(item => item.id === id);
+            if (!targetItem) return;
+            
+            targetItem.qty += modifier;
+            if (targetItem.qty <= 0) {
+                shoppingCartState = shoppingCartState.filter(item => item.id !== id);
+            }
+            updateGlobalCartBadge();
+            renderCartUI();
+        }
+
+        function clearItemFromCart(id) {
+            shoppingCartState = shoppingCartState.filter(item => item.id !== id);
+            updateGlobalCartBadge();
+            renderCartUI();
+        }
+
+        function updateGlobalCartBadge() {
+            const totalCount = shoppingCartState.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('globalCartBadge').innerText = totalCount;
+        }
+
+        function renderCartUI() {
+            const container = document.getElementById('cartItemsContainer');
+            const subtotalDisplay = document.getElementById('cartSubtotalValue');
+            
+            if (shoppingCartState.length === 0) {
+                container.innerHTML = `<p class="empty-cart-notice">Your basket is currently empty. Browse the product catalog to add premium hardware tabs.</p>`;
+                subtotalDisplay.innerText = "$0";
+                return;
+            }
+
+            let cartHtmlBuilder = "";
+            let calculatedSubtotal = 0;
+
+            shoppingCartState.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                calculatedSubtotal += itemTotal;
+                
+                cartHtmlBuilder += `
+                    <div class="cart-item-row">
+                        <div class="cart-item-details">
+                            <span class="cart-item-brand">${item.brand}</span>
+                            <h4>${item.name}</h4>
+                            <p style="color: var(--success-green); font-size: 0.85rem; font-weight: bold;">$${item.price} each</p>
+                            <div class="cart-qty-selectors">
+                                <button class="qty-mod-btn" onclick="modifyCartItemQty('${item.id}', -1)">-</button>
+                                <span class="cart-qty-display">${item.qty}</span>
+                                <button class="qty-mod-btn" onclick="modifyCartItemQty('${item.id}', 1)">+</button>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <p style="font-weight: bold; font-size: 0.9rem;">$${itemTotal}</p>
+                            <button class="remove-item-cross" onclick="clearItemFromCart('${item.id}')" style="margin-top: 5px;">Remove</button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = cartHtmlBuilder;
+            subtotalDisplay.innerText = "$" + calculatedSubtotal;
+        }
+
+        function processCheckoutInvoice(event) {
+            if (shoppingCartState.length === 0) {
+                event.preventDefault();
+                alert("Your shopping cart is currently empty. Please select premium handsets to build your dynamic quote matrix.");
+                return;
+            }
+
+            let messageBody = "Hello Karim Mobile Shop, I want to submit an order request for the following devices:\n\n";
+            let totalOrderSum = 0;
+
+            shoppingCartState.forEach((item, index) => {
+                const rowCost = item.price * item.qty;
+                totalOrderSum += rowCost;
+                messageBody += `${index + 1}. [${item.brand}] ${item.name}\n   Qty: ${item.qty} x $${item.price} = $${rowCost}\n`;
+            });
+
+            messageBody += `\nEstimated Subtotal: $${totalOrderSum}\n`;
+            messageBody += "\nPlease confirm availability, shipping details, and configuration specs for my order!";
+
+            const cleanEncodedText = encodeURIComponent(messageBody);
+            document.getElementById('checkoutWhatsAppAnchor').href = `https://wa.me/962770011100?text=${cleanEncodedText}`;
+        }
+
+        // Core Tab Switching Logic with History Integration
+        function switchTab(targetTabId, isPoppingState = false) {
+            const sections = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            const targetSection = document.getElementById(targetTabId);
+            if (!targetSection) {
+                targetTabId = 'home-tab';
+            }
+
+            sections.forEach(section => section.classList.remove('active-section'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(targetTabId).classList.add('active-section');
+            
+            buttons.forEach(btn => {
+                if(btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(targetTabId)) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            if (!isPoppingState) {
+                history.pushState({ tabId: targetTabId }, "", "#" + targetTabId.replace('-tab', ''));
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // BRAND DEVICE IN-TAB SWITCHER ENGINE
+        function switchPhoneGroup(targetGroupId) {
+            const groups = document.querySelectorAll('.phone-group');
+            const subBtns = document.querySelectorAll('.subtab-btn');
+
+            groups.forEach(group => group.classList.remove('active-group'));
+            subBtns.forEach(btn => btn.classList.remove('active-sub'));
+
+            document.getElementById(targetGroupId).classList.add('active-group');
+
+            subBtns.forEach(btn => {
+                if (btn.getAttribute('onclick').includes(targetGroupId)) {
+                    btn.classList.add('active-sub');
+                }
+            });
+        }
+
+        window.addEventListener('popstate', function(event) {
+            if (event.state && event.state.tabId) {
+                switchTab(event.state.tabId, true);
+            } else {
+                parseDeepLink();
+            }
+        });
+
+        function parseDeepLink() {
+            const hash = window.location.hash;
+            if (hash) {
+                const targetId = hash.replace('#', '') + '-tab';
+                if (document.getElementById(targetId)) {
+                    switchTab(targetId, true);
+                    return;
+                }
+            }
+            switchTab('home-tab', true);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const initialTab = window.location.hash ? window.location.hash.replace('#', '') + '-tab' : 'home-tab';
+            const targetSection = document.getElementById(initialTab) ? initialTab : 'home-tab';
+            
+            history.replaceState({ tabId: targetSection }, "", window.location.hash || "#home");
+            switchTab(targetSection, true);
+        });
+
+        function toggleTheme() {
+            const bodyEl = document.body;
+            const currentTheme = bodyEl.getAttribute('data-theme');
+            const themeBtnText = document.getElementById('themeBtnText');
+            
+            if (currentTheme === 'light') {
+                bodyEl.setAttribute('data-theme', 'dark');
+                themeBtnText.innerText = 'Light Mode';
+            } else {
+                bodyEl.setAttribute('data-theme', 'light');
+                themeBtnText.innerText = 'Dark Mode';
+            }
+        }
+
+        function runAiScan() {
+            const brand = document.getElementById('brandSelect').value;
+            const issue = document.getElementById('issueSelect').value;
+            const resultBox = document.getElementById('scanResult');
+
+            if (!brand || !issue) {
+                resultBox.style.display = 'none';
+                return;
+            }
+
+            resultBox.style.display = 'block';
+            resultBox.innerHTML = "<strong>⏳ Analyzing System Profiles...</strong>";
+
+            setTimeout(() => {
+                let responseText = "";
+                if (issue === 'brick') {
+                    responseText = "<strong>✔️ AI Diagnostic Analysis:</strong> Your device matches our remote emergency server parameters. We can repair this device via Qualcomm EDL mode or specialized MTK auth tokens. <br><br>👉 <strong>Next Step:</strong> Connect your device to a Windows PC and click 'Software Solutions' to see connection guidelines.";
+                } else if (issue === 'convert') {
+                    responseText = "<strong>✔️ AI Diagnostic Analysis:</strong> ROM transformation is supported for this configuration framework. We can transition the operating layer directly to global stock software with full native Google Ecosystem services intact.<br><br>👉 <strong>Next Step:</strong> Ensure your device has its bootloader unlocked before scheduling.";
+                } else if (issue === 'unlock') {
+                    responseText = "<strong>✔️ AI Diagnostic Analysis:</strong> Network unlock algorithms verified. We can permanently bypass geographic regional SIM locks securely via USB debugging mode.<br><br>👉 <strong>Next Step:</strong> Contact us via WhatsApp to initiate token authorization codes.";
+                }
+                resultBox.innerHTML = responseText;
+            }, 600);
+        }
+    </script>
+</body>
+</html>
