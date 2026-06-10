@@ -1311,7 +1311,7 @@
                     </div>
                     <div class="software-footer">
                         <span class="rate-info">$65</span>
-                        <span class="action-link" onclick="switchTab('contact-tab')">Connect Remote →</span>
+                        <span class="action-link" onclick="addHardwareToCart('srv-op-edl', 'OnePlus/Oppo EDL Authorized Unbrick', 'OnePlus/Oppo', 65)">🛒 +Cart</span>
                     </div>
                 </div>
 
@@ -1334,7 +1334,7 @@
                     </div>
                     <div class="software-footer">
                         <span class="rate-info">$85</span>
-                        <span class="action-link" onclick="switchTab('contact-tab')">Connect Remote →</span>
+                        <span class="action-link" onclick="addHardwareToCart('srv-xia-edl', 'Xiaomi HyperOS Auth Unbrick', 'Xiaomi', 85)">🛒 +Cart</span>
                     </div>
                 </div>
 
@@ -1358,7 +1358,7 @@
                     </div>
                     <div class="software-footer">
                         <span class="rate-info">$45</span>
-                        <span class="action-link" onclick="switchTab('contact-tab')">Connect Remote →</span>
+                        <span class="action-link" onclick="addHardwareToCart('srv-cn-glob', 'China to Global ROM Conversion', 'Global Conversion', 45)">🛒 +Cart</span>
                     </div>
                 </div>
 
@@ -1381,7 +1381,7 @@
                     </div>
                     <div class="software-footer">
                         <span class="rate-info">$40</span>
-                        <span class="action-link" onclick="switchTab('contact-tab')">Connect Remote →</span>
+                        <span class="action-link" onclick="addHardwareToCart('srv-glob-cn', 'Global to China ROM Rollback', 'Global Conversion', 40)">🛒 +Cart</span>
                     </div>
                 </div>
 
@@ -1405,7 +1405,7 @@
                     </div>
                     <div class="software-footer">
                         <span class="rate-info">$50</span>
-                        <span class="action-link" onclick="switchTab('contact-tab')">Connect Remote →</span>
+                        <span class="action-link" onclick="addHardwareToCart('srv-reg-unlk', 'Regional Network Lock Unlock', 'Region Fix', 50)">🛒 +Cart</span>
                     </div>
                 </div>
 
@@ -1429,7 +1429,7 @@
                     </div>
                     <div class="software-footer">
                         <span class="rate-info">$35</span>
-                        <span class="action-link" onclick="switchTab('contact-tab')">Connect Remote →</span>
+                        <span class="action-link" onclick="addHardwareToCart('srv-sim-unlk', 'US Carrier SIM Network Unlock', 'Region Fix', 35)">🛒 +Cart</span>
                     </div>
                 </div>
 
@@ -1453,7 +1453,7 @@
                     </div>
                     <div class="software-footer">
                         <span class="rate-info">$25</span>
-                        <span class="action-link" onclick="switchTab('contact-tab')">Connect Remote →</span>
+                        <span class="action-link" onclick="addHardwareToCart('srv-frp-rem', 'Google FRP Lock Account Removal', 'Bypass Matrix', 25)">🛒 +Cart</span>
                     </div>
                 </div>
 
@@ -1476,7 +1476,7 @@
                     </div>
                     <div class="software-footer">
                         <span class="rate-info">$35</span>
-                        <span class="action-link" onclick="switchTab('contact-tab')">Connect Remote →</span>
+                        <span class="action-link" onclick="addHardwareToCart('srv-cld-rem', 'Mi Account/Oppo ID Lock Cleanup', 'Bypass Matrix', 35)">🛒 +Cart</span>
                     </div>
                 </div>
 
@@ -1499,7 +1499,7 @@
                     </div>
                     <div class="software-footer">
                         <span class="rate-info">$45</span>
-                        <span class="action-link" onclick="switchTab('contact-tab')">Inquire Rate →</span>
+                        <span class="action-link" onclick="addHardwareToCart('srv-imei-rep', 'IMEI Repair & Baseband Reconstruction', 'Serial Fixes', 45)">🛒 +Cart</span>
                     </div>
                 </div>
 
@@ -1522,7 +1522,7 @@
                     </div>
                     <div class="software-footer">
                         <span class="rate-info">$30</span>
-                        <span class="action-link" onclick="switchTab('contact-tab')">Inquire Rate →</span>
+                        <span class="action-link" onclick="addHardwareToCart('srv-boot-root', 'Bootloader Customization & Root Tweaks', 'Mod Extensions', 30)">🛒 +Cart</span>
                     </div>
                 </div>
             </div>
@@ -1671,27 +1671,53 @@
             subtotalDisplay.innerText = "$" + calculatedSubtotal;
         }
 
+        // FULL-STACK INTEGRATION JAVASCRIPT CHECKOUT INTERCEPTOR FUNCTION
         function processCheckoutInvoice(event) {
             if (shoppingCartState.length === 0) {
                 event.preventDefault();
-                alert("Your shopping cart is currently empty. Please select premium handsets to build your dynamic quote matrix.");
+                alert("Your shopping cart array buffer is empty. Please select active handsets to proceed.");
                 return;
             }
 
-            let messageBody = "Hello Karim Mobile Shop, I want to submit an order request for the following devices:\n\n";
-            let totalOrderSum = 0;
+            // Prompt user for phone details to pass down to backend records
+            let clientPhoneInput = prompt("Please enter your WhatsApp contact phone number (with country code):", "00962");
+            if (!clientPhoneInput) {
+                event.preventDefault();
+                return;
+            }
 
-            shoppingCartState.forEach((item, index) => {
-                const rowCost = item.price * item.qty;
-                totalOrderSum += rowCost;
-                messageBody += `${index + 1}. [${item.brand}] ${item.name}\n   Qty: ${item.qty} x $${item.price} = $${rowCost}\n`;
-            });
+            // Intercept standard anchor link click behavior to process form submission instead
+            event.preventDefault();
 
-            messageBody += `\nEstimated Subtotal: $${totalOrderSum}\n`;
-            messageBody += "\nPlease confirm availability, shipping details, and configuration specs for my order!";
+            // Construct an on-the-fly virtual hidden HTML form template
+            let form = document.createElement('form');
+            form.method = 'POST';
+            form.action = 'checkout.php';
 
-            const cleanEncodedText = encodeURIComponent(messageBody);
-            document.getElementById('checkoutWhatsAppAnchor').href = `https://wa.me/962770011100?text=${cleanEncodedText}`;
+            // Create client phone reference input parameters
+            let phoneInput = document.createElement('input');
+            phoneInput.type = 'hidden';
+            phoneInput.name = 'client_phone';
+            phoneInput.value = clientPhoneInput;
+            form.appendChild(phoneInput);
+
+            // Create active billing gateway route flags
+            let methodInput = document.createElement('input');
+            methodInput.type = 'hidden';
+            methodInput.name = 'payment_method';
+            methodInput.value = 'whastapp_verify';
+            form.appendChild(methodInput);
+
+            // Serialize internal browser state memory arrays into a valid compressed JSON string text line
+            let cartInput = document.createElement('input');
+            cartInput.type = 'hidden';
+            cartInput.name = 'cart_json';
+            cartInput.value = JSON.stringify(shoppingCartState);
+            form.appendChild(cartInput);
+
+            // Attach form structure directly to workspace frame tree, and hit execution triggers
+            document.body.appendChild(form);
+            form.submit();
         }
 
         // Core Tab Switching Logic with History Integration
